@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Government Exam Career Roadmap</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#fff; --text:#172033; --muted:#667085;
+  --line:#e5e7eb; --primary:#4f46e5; --primary2:#7c3aed;
+  --green:#059669; --amber:#d97706; --red:#dc2626; --shadow:0 8px 28px rgba(15,23,42,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button{font:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{width:270px;background:#111827;color:#fff;position:fixed;inset:0 auto 0 0;overflow:auto;padding:22px 16px}
+.brand{font-size:20px;font-weight:800;padding:8px 10px 22px}
+.brand span{color:#a78bfa}
+.nav-title{font-size:11px;text-transform:uppercase;color:#94a3b8;letter-spacing:1px;padding:12px 10px 7px}
+.nav button{display:block;width:100%;border:0;background:transparent;color:#cbd5e1;text-align:left;padding:11px 12px;border-radius:9px;cursor:pointer;margin:2px 0}
+.nav button:hover,.nav button.active{background:#312e81;color:#fff}
+.main{margin-left:270px;width:calc(100% - 270px);padding:30px;max-width:1500px}
+.topbar{display:flex;gap:15px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.topbar h1{font-size:28px;margin:0}
+.search{width:min(380px,45vw);border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;outline:none}
+.hero{background:linear-gradient(135deg,#312e81,#6d28d9);color:#fff;border-radius:18px;padding:28px;box-shadow:var(--shadow);margin-bottom:22px}
+.hero h2{margin:0 0 8px;font-size:30px}.hero p{margin:0;color:#e9e7ff;max-width:850px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.stat{background:rgba(255,255,255,.12);padding:15px;border-radius:12px}.stat b{font-size:20px;display:block}.stat small{color:#ddd6fe}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 3px 15px rgba(15,23,42,.035)}
+.card h3{margin:0 0 8px;font-size:18px}.card p{color:var(--muted);line-height:1.55;margin:7px 0}
+.role-card{cursor:pointer;transition:.18s;border:1px solid var(--line);background:#fff;border-radius:15px;padding:18px}
+.role-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#c4b5fd}
+.role-card.selected{border:2px solid var(--primary);padding:17px}
+.role-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.role-card h3{margin:0;font-size:17px}.salary{font-weight:800;color:var(--green);white-space:nowrap}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.badge{font-size:12px;padding:5px 8px;border-radius:999px;background:#eef2ff;color:#4338ca}
+.badge.gray{background:#f1f5f9;color:#475569}.badge.green{background:#ecfdf5;color:#047857}
+.section{margin:25px 0}.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}
+.section-title h2{margin:0;font-size:21px}.section-title span{font-size:13px;color:var(--muted)}
+.detail{display:grid;grid-template-columns:1.05fr 1.95fr;gap:18px}
+.role-panel{position:sticky;top:20px;height:max-content}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.tab{border:0;background:#f1f5f9;color:#475569;padding:8px 11px;border-radius:8px;cursor:pointer}
+.tab.active{background:#4f46e5;color:#fff}
+.tab-content{display:none}.tab-content.active{display:block}
+.rounds{display:flex;flex-direction:column;gap:10px}
+.round{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.round-num{width:30px;height:30px;border-radius:50%;background:#ede9fe;color:#5b21b6;display:grid;place-items:center;font-weight:800}
+.round strong{display:block}.round p{margin:3px 0;color:var(--muted);font-size:14px}
+.roadmap{display:flex;flex-direction:column;gap:11px}
+.step{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px}
+.step input{width:18px;height:18px;accent-color:var(--primary)}
+.step b{font-size:14px}.step small{display:block;color:var(--muted);margin-top:2px}
+.progress{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#4f46e5,#8b5cf6);width:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;background:#4f46e5;color:#fff;padding:9px 12px;border-radius:8px;cursor:pointer}.btn.secondary{background:#eef2ff;color:#4338ca}
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.topic{background:#f8fafc;border:1px solid var(--line);padding:10px;border-radius:9px;font-size:13px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.week{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fafafa}.week b{font-size:13px}.week p{font-size:12px;color:var(--muted);line-height:1.5}
+.notice{padding:13px 15px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;font-size:13px;line-height:1.5}
+.empty{padding:40px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:15px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.detail{grid-template-columns:1fr}.role-panel{position:static}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{position:static;width:100%;height:auto}.app{display:block}.main{margin:0;width:100%;padding:16px}.grid,.topic-grid,.timeline{grid-template-columns:1fr}.topbar{align-items:stretch;flex-direction:column}.search{width:100%}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">Govt<span>Career</span> Roadmap</div>
+  <div class="nav-title">Exam Families</div>
+  <nav class="nav" id="nav"></nav>
+  <div class="nav-title">Tools</div>
+  <nav class="nav">
+    <button onclick="showCommon()">🎯 Common Aptitude</button>
+    <button onclick="resetAll()">↻ Reset Progress</button>
+  </nav>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <h1 id="pageTitle">Government Exam Career Planner</h1>
+    <input id="search" class="search" placeholder="Search roles, exams, topics..." oninput="renderSearch()">
+  </div>
+  <div id="content"></div>
+</main>
+</div>
+
+<script>
+const families = {
+SSC:{
+ title:"SSC — Staff Selection Commission",
+ desc:"Choose a role first. Then follow its selection rounds, salary/pay level, subjects and role-specific roadmap.",
+ stats:["7 major exam routes","Central Government jobs","Pay levels vary by post","Skill + aptitude focused"],
+ roles:[
+  {id:"cgl",name:"SSC CGL",salary:"₹25,500–₹1,51,100*",level:"L4–L7",diff:"High",elig:"Graduation",rounds:["Tier-I: Computer-based objective test","Tier-II: Paper-I + post-specific modules where applicable","Document Verification / qualifying requirements","Final allocation based on merit, preferences and vacancies"],topics:["Quantitative Aptitude","Reasoning","English","General Awareness","Computer Knowledge","Data Entry / Statistics for applicable posts"],road:["Arithmetic + advanced maths","Reasoning fundamentals + timed sets","English grammar + vocabulary + comprehension","Static GK + current affairs","Tier-I mixed mocks","Tier-II intensive practice","Full mocks + error-log revision","Post preference + document readiness"]},
+  {id:"chsl",name:"SSC CHSL",salary:"₹19,900–₹92,300*",level:"L2–L5",diff:"Moderate",elig:"12th pass",rounds:["Tier-I: Computer-based objective test","Tier-II: Computer-based exam + skill/typing test as applicable","Document Verification","Final merit / allocation"],topics:["English","General Intelligence","Quantitative Aptitude","General Awareness","Computer Knowledge","Typing / Data Entry"],road:["Build arithmetic basics","Reasoning speed practice","English grammar + vocabulary","GK and current affairs notes","Typing practice if required","Tier-I sectional tests","Tier-II practice","Mocks + revision"]},
+  {id:"mts",name:"SSC MTS / Havaldar",salary:"₹18,000–₹56,900*",level:"L1",diff:"Moderate",elig:"10th pass",rounds:["Computer-based examination","Physical Efficiency Test / Physical Standard Test for Havaldar where applicable","Document Verification","Final result / allocation"],topics:["Numerical Ability","Reasoning","General Awareness","English","Basic computer awareness"],road:["Number system + arithmetic","Reasoning basics","English basics","GK revision","Daily speed tests","Physical preparation for Havaldar","Full mocks","Final revision"]},
+  {id:"cpo",name:"SSC CPO — Sub-Inspector",salary:"₹35,400–₹1,12,400*",level:"L6",diff:"High",elig:"Graduation",rounds:["Paper-I CBT","Physical Standard Test / Physical Endurance Test","Paper-II English","Medical examination + document verification","Final selection / allocation"],topics:["Reasoning","Quantitative Aptitude","English","General Awareness","Physical fitness","English language"],road:["Build CBT fundamentals","Daily quant + reasoning sets","English accuracy + comprehension","Current affairs + static GK","Running / endurance routine","Paper-I mocks","Paper-II practice","Physical + final revision"]},
+  {id:"je",name:"SSC JE — Junior Engineer",salary:"₹35,400–₹1,12,400*",level:"L6",diff:"High",elig:"Diploma / Degree*",rounds:["Paper-I CBT","Paper-II CBT with General Engineering section","Document Verification","Final merit / allocation"],topics:["General Intelligence & Reasoning","General Awareness","General Engineering — Civil / Electrical / Mechanical"],road:["Engineering fundamentals","Topic-wise technical notes","Numerical/problem practice","Reasoning + GA maintenance","Previous-year papers","Paper-I mocks","Paper-II technical mocks","Final revision"]},
+  {id:"steno",name:"SSC Stenographer C/D",salary:"₹25,500–₹1,12,400*",level:"L4–L6",diff:"Moderate",elig:"12th pass",rounds:["Computer-based examination","Skill Test in Stenography","Document Verification","Final selection / allocation"],topics:["General Intelligence & Reasoning","General Awareness","English Language","Shorthand","Typing / transcription"],road:["English fundamentals","Reasoning practice","GK/current affairs","Shorthand speed building","Transcription accuracy","CBT mocks","Skill-test drills","Final revision"]},
+  {id:"gd",name:"SSC GD Constable",salary:"₹21,700–₹69,100*",level:"L3",diff:"Moderate",elig:"10th pass",rounds:["Computer-based examination","Physical Efficiency Test / Physical Standard Test","Medical examination","Document Verification","Final result / force allocation"],topics:["General Intelligence & Reasoning","General Knowledge","Elementary Mathematics","English/Hindi","Physical fitness"],road:["Math + reasoning basics","Language practice","GK/current affairs","Daily running + endurance","CBE sectional tests","PET/PST preparation","Full mocks","Final physical + revision"]}
+ ]},
+SBI:{
+ title:"SBI — State Bank of India",
+ desc:"Banking careers are easier to plan when you separate generalist roles from specialist roles. Select the role to see the exact preparation track.",
+ stats:["PO • JA • SCO","Banking + aptitude","Specialist tracks available","Pattern varies by recruitment"],
+ roles:[
+  {id:"sbi-po",name:"SBI Probationary Officer",salary:"Indicative: basic + allowances*",level:"Officer Scale",diff:"High",elig:"Graduation",rounds:["Preliminary Examination","Main Examination: objective + descriptive","Psychometric / group exercise / interview stages as prescribed in the notification","Final merit"],topics:["English","Quantitative Aptitude / Data Analysis","Reasoning & Computer Aptitude","Banking & Economy Awareness","Descriptive writing","Current Affairs"],road:["Quant + reasoning foundation","English accuracy + reading","Banking awareness system","DI + advanced reasoning","Prelims sectional mocks","Mains GA + descriptive","Full-length mocks","Interview/personality preparation"]},
+  {id:"sbi-ja",name:"SBI Junior Associate (Clerk)",salary:"Indicative: basic + allowances*",level:"Clerical",diff:"Moderate",elig:"Graduation",rounds:["Preliminary Examination","Main Examination","Local Language Proficiency Test where applicable","Final selection"],topics:["English","Numerical Ability","Reasoning","General / Financial Awareness","Computer aptitude","Local language where applicable"],road:["Arithmetic basics","Reasoning speed","English grammar + reading","Banking/financial awareness","Prelims mocks","Mains GA + practice","Typing/computer comfort","Final revision"]},
+  {id:"sbi-sco",name:"SBI Specialist Cadre Officer",salary:"Varies by grade & post*",level:"Specialist Officer",diff:"Role-dependent",elig:"Degree / experience varies",rounds:["Online written test where prescribed","Professional Knowledge test","Shortlisting / interview as prescribed","Final selection"],topics:["Professional Knowledge","Reasoning","Quantitative Aptitude","English","Role-specific current affairs","Domain tools / concepts"],road:["Map the official job description","Revise domain fundamentals","Build professional-question bank","Practice aptitude if included","Previous papers / mock tests","Interview + domain scenarios","Revise weak areas","Document readiness"]},
+  {id:"sbi-lateral",name:"SBI Lateral / Experienced Hiring",salary:"Varies by grade & role*",level:"Experienced",diff:"Role-dependent",elig:"Experience criteria vary",rounds:["Application / shortlisting","Interview / assessment as prescribed","Background / document checks","Final offer"],topics:["Role-specific domain knowledge","Leadership / problem solving","Banking or business context","Communication","Technology / tools relevant to role"],road:["Understand JD line-by-line","Close domain gaps","Prepare achievement stories","Study SBI/business context","Mock interviews","Role-specific case questions","Documents + notice check","Final interview polish"]}
+ ]},
+IBPS:{
+ title:"IBPS — Banking Recruitment",
+ desc:"IBPS conducts common recruitment processes for several banking roles. Always map the preparation to the specific notification.",
+ stats:["PO/MT","CSA","RRB","Specialist Officers"],
+ roles:[
+  {id:"ibps-po",name:"IBPS PO / MT",salary:"Bank/scale dependent*",level:"Officer",diff:"High",elig:"Graduation",rounds:["Preliminary Examination","Main Examination","Interview","Final allotment"],topics:["English","Quantitative Aptitude","Reasoning","Data Analysis","Banking Awareness","Current Affairs"],road:["Prelims foundation","Speed + accuracy","Mains DI/reasoning","Banking awareness","Mocks","Descriptive/interview where applicable","Weak-area revision","Final mocks"]},
+  {id:"ibps-clerk",name:"IBPS CSA / Clerk",salary:"Bank/scale dependent*",level:"Clerical",diff:"Moderate",elig:"Graduation",rounds:["Preliminary Examination","Main Examination","Language / eligibility requirements as prescribed","Final allotment"],topics:["English","Numerical Ability","Reasoning","General/Financial Awareness","Computer aptitude"],road:["Arithmetic","Reasoning","English","GA","Speed drills","Mains practice","Mocks","Revision"]},
+  {id:"ibps-rrb",name:"IBPS RRB",salary:"Scale/post dependent*",level:"Office Assistant / Officer",diff:"Moderate–High",elig:"Varies by post",rounds:["Preliminary examination where applicable","Main / single online examination as applicable","Interview for officer posts where prescribed","Final allotment"],topics:["Reasoning","Quantitative Aptitude","English/Hindi","Computer","General Awareness","Professional knowledge for specialist posts"],road:["Core aptitude","Regional language if needed","Banking + rural awareness","Previous papers","Mocks","Professional knowledge if applicable","Interview for officers","Final revision"]},
+  {id:"ibps-spl",name:"IBPS Specialist Officer",salary:"Scale/post dependent*",level:"Specialist",diff:"Role-dependent",elig:"Degree / domain criteria",rounds:["Preliminary / common aptitude test where applicable","Professional Knowledge","Interview for applicable posts","Final allotment"],topics:["Professional Knowledge","Reasoning","Quantitative Aptitude","English","Banking awareness"],road:["JD + syllabus mapping","Domain fundamentals","Professional question bank","Aptitude practice","Previous papers","Mocks","Interview prep","Final revision"]}
+ ]},
+RAILWAYS:{
+ title:"Indian Railways — RRB",
+ desc:"Railway recruitment covers technical and non-technical roles. Eligibility, CBT stages and physical/skill tests vary by notification.",
+ stats:["NTPC","Group D","JE","ALP/Technician"],
+ roles:[
+  {id:"rrb-ntpc",name:"RRB NTPC",salary:"Pay level dependent*",level:"L2–L6+",diff:"Moderate",elig:"10th / 12th / Graduation by post",rounds:["CBT stage(s) as prescribed","Typing / Computer Based Aptitude Test for applicable posts","Document Verification","Medical examination"],topics:["Maths","General Intelligence & Reasoning","General Awareness","Typing for applicable posts"],road:["Maths basics","Reasoning speed","Static GK","Current affairs","Previous papers","CBT mocks","Typing if needed","Final revision"]},
+  {id:"rrb-groupd",name:"RRB Group D",salary:"Pay level dependent*",level:"L1",diff:"Moderate",elig:"10th / ITI by notification",rounds:["CBT","Physical Efficiency Test","Document Verification","Medical examination"],topics:["Maths","Reasoning","General Science","General Awareness","Physical fitness"],road:["Maths + reasoning","Science basics","GK","Daily fitness","Previous papers","Mocks","PET practice","Final revision"]},
+  {id:"rrb-je",name:"RRB Junior Engineer",salary:"Pay level dependent*",level:"Technical",diff:"High",elig:"Diploma / Degree by discipline",rounds:["CBT-1","CBT-2","Document Verification","Medical examination"],topics:["Technical discipline","Maths","Reasoning","General Awareness","General Science"],road:["Technical fundamentals","Topic-wise numericals","Aptitude maintenance","Previous papers","CBT-1 mocks","CBT-2 technical depth","Weak areas","Final revision"]},
+  {id:"rrb-alp",name:"RRB ALP / Technician",salary:"Pay level dependent*",level:"Technical",diff:"High",elig:"ITI / Diploma / Degree by post",rounds:["CBT-1 where applicable","CBT-2","Computer Based Aptitude Test for ALP where prescribed","Document Verification + Medical"],topics:["Maths","Reasoning","General Science","Technical subjects","Trade knowledge"],road:["Trade fundamentals","Maths + reasoning","Science","Technical MCQs","CBT mocks","Aptitude practice for ALP","Previous papers","Final revision"]}
+ ]},
+UPSC:{
+ title:"UPSC — Civil Services",
+ desc:"For the flagship Civil Services Examination, build a long-cycle preparation system around Prelims, Mains and Personality Test.",
+ stats:["IAS","IPS","IFS","Group A/B services"],
+ roles:[
+  {id:"upsc-cse",name:"Civil Services Examination",salary:"Service/pay dependent*",level:"Group A/B",diff:"Very High",elig:"Graduation",rounds:["Preliminary Examination","Main Examination — written papers","Personality Test / Interview","Service allocation"],topics:["History","Geography","Polity","Economy","Environment","Science & Technology","Current Affairs","Essay","Optional subject"],road:["Syllabus + PYQ analysis","NCERT/basic sources","Core GS subjects","Current affairs notes","Prelims MCQs","Mains answer writing","Full tests","Revision + interview"]},
+  {id:"upsc-ese",name:"Engineering Services Examination",salary:"Service/pay dependent*",level:"Group A",diff:"Very High",elig:"Engineering degree",rounds:["Preliminary Examination","Main technical examination","Personality Test","Final merit"],topics:["Engineering discipline","General Studies & Engineering Aptitude","Current affairs","Technical numericals"],road:["Technical syllabus mapping","Concept revision","Numericals","GS aptitude","PYQs","Prelims mocks","Mains technical tests","Interview"]},
+  {id:"upsc-cds",name:"CDS",salary:"Service/pay dependent*",level:"Defence",diff:"High",elig:"Graduation / academy-specific",rounds:["Written examination","SSB interview","Medical examination","Merit / joining"],topics:["English","General Knowledge","Elementary Mathematics for applicable academies","SSB skills","Fitness"],road:["Written basics","GK/current affairs","Maths if applicable","Daily English","SSB practice","Fitness","Mocks","Final revision"]}
+ ]},
+DEFENCE:{
+ title:"Defence & CAPF",
+ desc:"Defence recruitment combines written preparation with physical fitness, medical standards and selection-board performance depending on the route.",
+ stats:["NDA","CDS","CAPF AC","Agniveer"],
+ roles:[
+  {id:"nda",name:"NDA / NA",salary:"Service/pay dependent*",level:"Defence",diff:"High",elig:"12th by academy",rounds:["Written examination","SSB interview","Medical","Final merit"],topics:["Maths","General Ability Test","English","Science","Current affairs","SSB"],road:["Maths fundamentals","GAT subjects","English","Current affairs","Fitness","SSB preparation","Mocks","Medical/document readiness"]},
+  {id:"capf",name:"CAPF Assistant Commandant",salary:"Pay level dependent*",level:"Officer",diff:"Very High",elig:"Graduation",rounds:["Written Paper I","Written Paper II","Physical Standards / Efficiency Tests","Medical + Interview","Final merit"],topics:["General Ability","Essay/comprehension","Current affairs","Reasoning","Quant","Physical fitness"],road:["GS foundation","Aptitude","Essay practice","Current affairs","Fitness","Paper mocks","Interview","Final revision"]},
+  {id:"agniveer",name:"Agniveer / Soldier entries",salary:"Scheme/pay dependent*",level:"Defence",diff:"Moderate–High",elig:"Education criteria vary",rounds:["Online/common entrance examination as applicable","Physical fitness / recruitment tests","Medical","Final selection"],topics:["General Knowledge","Maths","Science","Reasoning","Fitness"],road:["Academic basics","Reasoning","GK","Daily fitness","Previous papers","Mock tests","Physical practice","Medical readiness"]}
+ ]},
+POLICE:{
+ title:"Police & State Uniformed Services",
+ desc:"State police recruitment varies widely. Use the state notification as the source of truth for age, physical standards and stages.",
+ stats:["Constable","SI","State Police","Special units"],
+ roles:[
+  {id:"police-constable",name:"Police Constable",salary:"State pay dependent*",level:"State cadre",diff:"Moderate",elig:"10th / 12th by state",rounds:["Written exam","Physical measurement / endurance","Medical","Document verification"],topics:["General Knowledge","Reasoning","Maths","Language","Physical fitness"],road:["Written basics","State GK","Reasoning","Maths","Daily running","Physical drills","Mocks","Final revision"]},
+  {id:"police-si",name:"Police Sub-Inspector",salary:"State pay dependent*",level:"Officer",diff:"High",elig:"Graduation by state",rounds:["Written exam(s)","Physical tests","Interview where prescribed","Medical + documents"],topics:["General studies","Reasoning","Quant","Language","Law/current affairs","Fitness"],road:["Syllabus mapping","GS + state GK","Aptitude","Law basics","Fitness","Previous papers","Mocks","Interview if applicable"]}
+ ]},
+TEACHING:{
+ title:"Teaching Recruitment",
+ desc:"Teaching exams differ by school system and state. Build around the relevant TET/CTET plus recruitment examination where applicable.",
+ stats:["CTET","State TET","KVS/NVS-type recruitments","Lecturer/PGT/TGT"],
+ roles:[
+  {id:"tet",name:"CTET / State TET",salary:"Recruitment dependent*",level:"Teaching eligibility",diff:"Moderate",elig:"Qualification varies",rounds:["Eligibility test","Recruitment process by employer/state after qualification"],topics:["Child Development & Pedagogy","Language I/II","Mathematics","EVS / Science / Social Studies","Subject pedagogy"],road:["Pedagogy basics","Language practice","Subject concepts","PYQs","Sectional tests","Full mocks","Error log","Final revision"]},
+  {id:"teacher-recruitment",name:"TGT / PGT / School Teacher",salary:"Employer/pay level dependent*",level:"Teaching",diff:"Moderate–High",elig:"Degree + B.Ed./subject criteria",rounds:["Written examination","Teaching/demo/skill or interview where prescribed","Document verification","Final selection"],topics:["Subject knowledge","Pedagogy","Reasoning/GA","Language","Teaching methodology"],road:["Subject mastery","Pedagogy","General sections","PYQs","Mocks","Demo/interview","Documents","Final revision"]}
+ ]},
+TECHNICAL:{
+ title:"Technical & Engineering Government Jobs",
+ desc:"Technical recruitment rewards strong core engineering knowledge plus aptitude and previous-paper practice.",
+ stats:["SSC JE","RRB JE","PSU exams","State AE/JE"],
+ roles:[
+  {id:"tech-je",name:"Junior Engineer",salary:"Pay level dependent*",level:"Technical",diff:"High",elig:"Diploma / Degree",rounds:["CBT / written examination","Technical paper where prescribed","Document verification","Medical where applicable"],topics:["Core engineering","Maths","Reasoning","General Awareness","Engineering aptitude"],road:["Core subjects","Formula notebook","Numericals","PYQs","Aptitude","Technical mocks","Weak areas","Final revision"]},
+  {id:"tech-ae",name:"Assistant Engineer / Engineering Officer",salary:"Organisation dependent*",level:"Officer",diff:"High",elig:"Engineering degree",rounds:["Written / GATE-based shortlisting where applicable","Technical assessment","Interview","Document verification"],topics:["Core engineering","Aptitude","Technical applications","Current affairs","Interview"],road:["Core mastery","Advanced numericals","PYQs","Technical applications","Mocks","Project/experience stories","Interview","Final revision"]}
+ ]}
+};
+
+const common = [
+ ["Quantitative Aptitude","Number system, percentages, ratio, averages, profit & loss, time-work, time-distance, algebra, geometry, DI"],
+ ["Reasoning","Series, analogy, coding-decoding, syllogism, inequalities, puzzles, seating, directions, data sufficiency"],
+ ["English","Grammar, vocabulary, error spotting, cloze test, reading comprehension, para jumbles"],
+ ["General Awareness","Static GK, history, geography, polity, economy, science, current affairs"],
+ ["Computer","Operating systems, networking basics, internet, MS Office, cyber safety, shortcuts"],
+ ["Mock Strategy","Start untimed → sectional timed tests → previous papers → full mocks → error-log revision"]
+];
+
+let currentFamily="SSC", currentRole=null, currentTab="overview";
+
+function init(){
+  buildNav();
+  showFamily("SSC");
+  document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Escape"){e.target.value="";renderSearch()}});
+}
+function buildNav(){
+  const nav=document.getElementById("nav");
+  nav.innerHTML=Object.keys(families).map(k=>`<button id="nav-${k}" onclick="showFamily('${k}')">${icon(k)} ${families[k].title.split(" — ")[0]}</button>`).join("");
+}
+function icon(k){return ({SSC:"📘",SBI:"🏦",IBPS:"💳",RAILWAYS:"🚆",UPSC:"🏛️",DEFENCE:"🪖",POLICE:"👮",TEACHING:"🎓",TECHNICAL:"⚙️"})[k]||"📌"}
+function showFamily(key){
+ currentFamily=key; currentRole=families[key].roles[0].id; currentTab="overview";
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+ const n=document.getElementById("nav-"+key); if(n)n.classList.add("active");
+ renderFamily();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function showCommon(){
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+ document.getElementById("pageTitle").textContent="Common Aptitude Roadmap";
+ document.getElementById("content").innerHTML=`
+ <div class="hero"><h2>Common Aptitude — Beginner → Advanced</h2><p>Build this once and reuse it across SSC, banking, railways, insurance, state exams and many other recruitment tests.</p>
+ <div class="stats"><div class="stat"><b>6</b><small>Core areas</small></div><div class="stat"><b>12–16</b><small>Weeks foundation</small></div><div class="stat"><b>PYQ</b><small>Highest priority</small></div><div class="stat"><b>Mocks</b><small>Final phase</small></div></div></div>
+ <div class="grid">${common.map((x,i)=>`<div class="card"><h3>${i+1}. ${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div>
+ <div class="section"><div class="section-title"><h2>12-Week Master Plan</h2><span>Use alongside your target exam</span></div>
+ <div class="timeline">${[
+ ["Weeks 1–2","Arithmetic + basic reasoning + grammar"],
+ ["Weeks 3–4","Advanced arithmetic + English + GK system"],
+ ["Weeks 5–6","Algebra/geometry/DI + puzzles + comprehension"],
+ ["Weeks 7–8","Previous-year papers + sectional tests"],
+ ["Weeks 9–10","Timed practice + full mocks"],
+ ["Weeks 11–12","Error log + weak topics + exam simulation"]
+ ].map(x=>`<div class="week"><b>${x[0]}</b><p>${x[1]}</p></div>`).join("")}</div></div>`;
+}
+function renderFamily(){
+ const f=families[currentFamily], role=f.roles.find(r=>r.id===currentRole)||f.roles[0];
+ document.getElementById("pageTitle").textContent=f.title;
+ document.getElementById("content").innerHTML=`
+ <div class="hero"><h2>${f.title}</h2><p>${f.desc}</p><div class="stats">${f.stats.map(s=>`<div class="stat"><b>${s.split(" ").slice(0,2).join(" ")}</b><small>${s.split(" ").slice(2).join(" ")}</small></div>`).join("")}</div></div>
+ <div class="section"><div class="section-title"><h2>1. Select a role</h2><span>${f.roles.length} routes</span></div>
+ <div class="grid" id="roleGrid">${f.roles.map(r=>roleCard(r)).join("")}</div></div>
+ <div class="section detail">
+   <div class="card role-panel">
+    <h2 id="selectedName">${role.name}</h2>
+    <p id="selectedDesc">Your selected role's preparation plan is shown here.</p>
+    <div class="badges"><span class="badge green" id="selectedSalary">${role.salary}</span><span class="badge">${role.level}</span><span class="badge gray">${role.diff}</span></div>
+    <div class="progress"><i id="bar"></i></div>
+    <small id="progressText">0% roadmap complete</small>
+    <div class="actions"><button class="btn" onclick="checkAll()">Mark roadmap complete</button><button class="btn secondary" onclick="resetRole()">Reset role</button></div>
+   </div>
+   <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="tab('overview',this)">Overview</button>
+      <button class="tab" onclick="tab('rounds',this)">Rounds</button>
+      <button class="tab" onclick="tab('topics',this)">Topics</button>
+      <button class="tab" onclick="tab('roadmap',this)">Roadmap</button>
+      <button class="tab" onclick="tab('plan',this)">Study Plan</button>
+    </div>
+    <div id="tab-overview" class="tab-content active"></div>
+    <div id="tab-rounds" class="tab-content"></div>
+    <div id="tab-topics" class="tab-content"></div>
+    <div id="tab-roadmap" class="tab-content"></div>
+    <div id="tab-plan" class="tab-content"></div>
+   </div>
+ </div>
+ <div class="notice">* Salary shown is an indicative pay/basic-pay range or a “varies” note. Allowances, city, grade, department, recruitment year and exact post can change actual pay. Always verify the latest official notification before applying.</div>`;
+ renderRole(role);
+}
+function roleCard(r){
+ return `<div class="role-card ${r.id===currentRole?"selected":""}" onclick="selectRole('${r.id}')"><div class="role-top"><h3>${r.name}</h3><span class="salary">${r.salary}</span></div><div class="badges"><span class="badge">${r.level}</span><span class="badge gray">${r.diff}</span><span class="badge gray">${r.elig}</span></div></div>`;
+}
+function selectRole(id){currentRole=id;renderFamily();document.getElementById("tab-rounds").scrollIntoView({behavior:"smooth",block:"center"})}
+function renderRole(r){
+ document.getElementById("selectedName").textContent=r.name;
+ document.getElementById("selectedDesc").textContent=`Eligibility: ${r.elig}. Difficulty: ${r.diff}.`;
+ document.getElementById("selectedSalary").textContent=r.salary;
+ document.getElementById("tab-overview").innerHTML=`<h3>Role snapshot</h3><div class="topic-grid"><div class="topic"><b>Eligibility</b><br>${r.elig}</div><div class="topic"><b>Difficulty</b><br>${r.diff}</div><div class="topic"><b>Pay</b><br>${r.salary}</div><div class="topic"><b>Level</b><br>${r.level}</div></div><p style="margin-top:16px;color:var(--muted)">Do not prepare for the exam name alone. Prepare for the exact post, its selection stages and the subjects that carry the most marks.</p>`;
+ document.getElementById("tab-rounds").innerHTML=`<h3>Selection rounds</h3><div class="rounds">${r.rounds.map((x,i)=>`<div class="round"><div class="round-num">${i+1}</div><div><strong>${x.split(":")[0]}</strong><p>${x.includes(":")?x.split(":").slice(1).join(":"):""}</p></div></div>`).join("")}</div>`;
+ document.getElementById("tab-topics").innerHTML=`<h3>What to prepare</h3><div class="topic-grid">${r.topics.map(x=>`<div class="topic">✓ ${x}</div>`).join("")}</div>`;
+ document.getElementById("tab-roadmap").innerHTML=`<h3>Role-specific roadmap</h3><div class="roadmap">${r.road.map((x,i)=>`<label class="step"><input type="checkbox" data-key="${currentFamily}-${r.id}-${i}" onchange="saveProgress()"><span><b>Phase ${i+1}: ${x}</b><small>${roadHint(i,r)}</small></span><span class="badge gray">${i<2?"Foundation":i<5?"Build":"Exam mode"}</span></label>`).join("")}</div>`;
+ document.getElementById("tab-plan").innerHTML=`<h3>Simple weekly structure</h3><div class="timeline">
+ <div class="week"><b>Mon–Tue</b><p>Learn concepts + 40–60 practice questions.</p></div>
+ <div class="week"><b>Wed–Thu</b><p>Timed sectional practice + revise mistakes.</p></div>
+ <div class="week"><b>Friday</b><p>Current affairs / GK + short revision.</p></div>
+ <div class="week"><b>Weekend</b><p>One full mock + detailed error analysis.</p></div>
+ </div><div class="notice" style="margin-top:12px">Golden rule: <b>PYQs → timed practice → mocks → error log → repeat.</b></div>`;
+ loadProgress();
+}
+function roadHint(i,r){
+ if(i===0)return "Understand the syllabus and build fundamentals.";
+ if(i===1)return "Practice topic-wise until accuracy is stable.";
+ if(i<5)return "Increase speed and solve previous-year questions.";
+ return "Shift toward mocks, revision and exam simulation.";
+}
+function tab(name,btn){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".tab-content").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");document.getElementById("tab-"+name).classList.add("active");
+}
+function saveProgress(){
+ const boxes=[...document.querySelectorAll('#tab-roadmap input')];
+ const vals={}; boxes.forEach(b=>vals[b.dataset.key]=b.checked);
+ Object.keys(vals).forEach(k=>localStorage.setItem(k,vals[k]));
+ updateProgress();
+}
+function loadProgress(){
+ document.querySelectorAll('#tab-roadmap input').forEach(b=>b.checked=localStorage.getItem(b.dataset.key)==="true");
+ updateProgress();
+}
+function updateProgress(){
+ const boxes=[...document.querySelectorAll('#tab-roadmap input')];
+ const done=boxes.filter(x=>x.checked).length, pct=boxes.length?Math.round(done/boxes.length*100):0;
+ const bar=document.getElementById("bar"); if(bar)bar.style.width=pct+"%";
+ const t=document.getElementById("progressText");if(t)t.textContent=`${pct}% roadmap complete`;
+}
+function checkAll(){document.querySelectorAll('#tab-roadmap input').forEach(b=>{b.checked=true;localStorage.setItem(b.dataset.key,"true")});updateProgress()}
+function resetRole(){document.querySelectorAll('#tab-roadmap input').forEach(b=>{b.checked=false;localStorage.removeItem(b.dataset.key)});updateProgress()}
+function resetAll(){if(confirm("Reset all saved roadmap progress?")){Object.keys(localStorage).filter(k=>k.includes("-")).forEach(k=>localStorage.removeItem(k));renderFamily()}}
+function renderSearch(){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ if(!q){renderFamily();return}
+ let hits=[];
+ Object.entries(families).forEach(([fk,f])=>f.roles.forEach(r=>{
+  const hay=[fk,f.title,r.name,r.salary,r.elig,...r.topics,...r.road,...r.rounds].join(" ").toLowerCase();
+  if(hay.includes(q))hits.push({fk,r});
+ }));
+ document.getElementById("pageTitle").textContent=`Search results for "${q}"`;
+ document.getElementById("content").innerHTML=hits.length?`
+ <div class="section"><div class="section-title"><h2>${hits.length} result(s)</h2><span>Click a role to open its full page</span></div>
+ <div class="grid">${hits.map(h=>`<div class="role-card" onclick="document.getElementById('search').value='';showFamily('${h.fk}');setTimeout(()=>selectRole('${h.r.id}'),50)"><div class="role-top"><h3>${h.r.name}</h3><span class="salary">${h.r.salary}</span></div><div class="badges"><span class="badge">${families[h.fk].title.split(" — ")[0]}</span><span class="badge gray">${h.r.diff}</span></div></div>`).join("")}</div></div>`:`<div class="empty">No matching exam or role found.<br>Try “SSC”, “PO”, “JE”, “reasoning”, “teacher”, or “railway”.</div>`;
+}
+init();
+</script>
+</body>
+</html>

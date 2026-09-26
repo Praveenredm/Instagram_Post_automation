@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Day ML Roadmap Checklist</title>
+<style>
+  :root{
+    --bg:#0b1020; --card:#121a2d; --card2:#18223a; --text:#edf2ff;
+    --muted:#94a3b8; --accent:#7c3aed; --accent2:#22c55e;
+    --border:#263451; --danger:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Inter,Segoe UI,Arial,sans-serif; color:var(--text);
+    background:radial-gradient(circle at top right,#1e1640 0,#0b1020 42%,#070b15 100%);
+    min-height:100vh;
+  }
+  .wrap{max-width:1100px;margin:auto;padding:28px 18px 60px}
+  header{
+    display:flex;justify-content:space-between;gap:20px;align-items:flex-start;
+    margin-bottom:22px
+  }
+  h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px;letter-spacing:-1px}
+  .subtitle{color:var(--muted);line-height:1.6;margin:0}
+  .badge{
+    background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.4);
+    padding:9px 13px;border-radius:999px;color:#c4b5fd;font-size:13px;white-space:nowrap
+  }
+  .dashboard{
+    display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:14px;margin-bottom:20px
+  }
+  .stat{
+    background:rgba(18,26,45,.82);border:1px solid var(--border);
+    border-radius:18px;padding:18px;backdrop-filter:blur(10px)
+  }
+  .stat small{color:var(--muted);display:block;margin-bottom:8px}
+  .stat strong{font-size:26px}
+  .progressbar{height:10px;background:#202b43;border-radius:99px;overflow:hidden;margin-top:12px}
+  #progress{height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#22c55e);transition:.3s}
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px
+  }
+  button{
+    border:1px solid var(--border);background:var(--card);color:var(--text);
+    padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600
+  }
+  button:hover{background:var(--card2)}
+  .primary{background:#6d28d9;border-color:#7c3aed}
+  .primary:hover{background:#7c3aed}
+  .days{display:grid;gap:14px}
+  .day{
+    background:rgba(18,26,45,.9);border:1px solid var(--border);
+    border-radius:18px;overflow:hidden
+  }
+  .day-head{
+    padding:18px 20px;display:flex;align-items:center;justify-content:space-between;
+    cursor:pointer;background:linear-gradient(90deg,rgba(124,58,237,.09),transparent)
+  }
+  .day-title{display:flex;align-items:center;gap:13px}
+  .day-number{
+    width:40px;height:40px;border-radius:12px;background:#24164a;color:#c4b5fd;
+    display:grid;place-items:center;font-weight:800
+  }
+  .day h2{font-size:18px;margin:0 0 3px}.goal{color:var(--muted);font-size:13px}
+  .chevron{transition:.25s;color:var(--muted)}
+  .day.open .chevron{transform:rotate(180deg)}
+  .content{display:none;padding:0 20px 20px}
+  .day.open .content{display:block}
+  .section{margin-top:17px}
+  .section h3{
+    font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#c4b5fd;
+    margin:0 0 9px
+  }
+  label.item{
+    display:flex;gap:12px;align-items:flex-start;padding:9px 0;
+    border-bottom:1px solid rgba(38,52,81,.55);cursor:pointer
+  }
+  label.item:last-child{border-bottom:0}
+  input[type=checkbox]{
+    appearance:none;width:19px;height:19px;border:2px solid #53627f;
+    border-radius:6px;flex:none;margin-top:1px;position:relative;cursor:pointer
+  }
+  input[type=checkbox]:checked{background:var(--accent2);border-color:var(--accent2)}
+  input[type=checkbox]:checked::after{
+    content:"✓";position:absolute;left:3px;top:-3px;color:white;font-size:15px;font-weight:800
+  }
+  input[type=checkbox]:checked + span{text-decoration:line-through;color:#6f7d96}
+  .mini-project{
+    margin-top:16px;padding:14px;border:1px dashed #46567a;border-radius:12px;
+    background:rgba(24,34,58,.55);color:#cbd5e1
+  }
+  .mini-project b{color:#fff}
+  .tip{
+    margin-top:20px;padding:15px 17px;border-left:3px solid var(--danger);
+    background:rgba(245,158,11,.07);border-radius:10px;color:#cbd5e1;line-height:1.55
+  }
+  .footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
+  @media(max-width:750px){
+    header{flex-direction:column}.dashboard{grid-template-columns:1fr 1fr}
+    .stat:first-child{grid-column:1/-1}.day-head{padding:15px}
+    .content{padding:0 15px 17px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🚀 7-Day Machine Learning Roadmap</h1>
+      <p class="subtitle">Beginner → Advanced foundations → End-to-end project. Check items as you learn.</p>
+    </div>
+    <div class="badge">Progress saves automatically</div>
+  </header>
+
+  <section class="dashboard">
+    <div class="stat">
+      <small>Overall Progress</small>
+      <strong id="percent">0%</strong>
+      <div class="progressbar"><div id="progress"></div></div>
+    </div>
+    <div class="stat"><small>Completed</small><strong id="done">0 / 0</strong></div>
+    <div class="stat"><small>Current Focus</small><strong id="focus">Day 1</strong></div>
+  </section>
+
+  <div class="toolbar">
+    <button class="primary" onclick="openAll()">Open all</button>
+    <button onclick="closeAll()">Close all</button>
+    <button onclick="resetAll()">Reset checklist</button>
+  </div>
+
+  <main class="days">
+
+    <article class="day open">
+      <div class="day-head" onclick="toggleDay(this.parentElement)">
+        <div class="day-title"><div class="day-number">1</div><div><h2>ML Foundations</h2><div class="goal">Understand the ML mental model + Python tools</div></div></div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="content">
+        <div class="section"><h3>Core Concepts</h3>
+          <label class="item"><input type="checkbox"><span>AI vs Machine Learning vs Deep Learning</span></label>
+          <label class="item"><input type="checkbox"><span>Supervised, Unsupervised, Semi-supervised & Reinforcement Learning</span></label>
+          <label class="item"><input type="checkbox"><span>Regression vs Classification</span></label>
+          <label class="item"><input type="checkbox"><span>Features vs Labels</span></label>
+          <label class="item"><input type="checkbox"><span>Training, Testing & Inference</span></label>
+          <label class="item"><input type="checkbox"><span>Parameters vs Hyperparameters</span></label>
+          <label class="item"><input type="checkbox"><span>Overfitting & Underfitting</span></label>
+          <label class="item"><input type="checkbox"><span>Bias vs Variance</span></label>
+        </div>
+        <div class="section"><h3>Python Stack</h3>
+          <label class="item"><input type="checkbox"><span>NumPy basics</span></label>
+          <label class="item"><input type="checkbox"><span>Pandas basics</span></label>
+          <label class="item"><input type="checkbox"><span>Matplotlib / Seaborn basics</span></label>
+          <label class="item"><input type="checkbox"><span>Jupyter Notebook / Google Colab</span></label>
+        </div>
+        <div class="mini-project"><b>Mini Project:</b> Student Score Prediction — predict marks from study hours, attendance and previous marks.</div>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head" onclick="toggleDay(this.parentElement)">
+        <div class="day-title"><div class="day-number">2</div><div><h2>Data Preprocessing + EDA</h2><div class="goal">Learn to work with messy real-world data</div></div></div><div class="chevron">▼</div>
+      </div>
+      <div class="content">
+        <div class="section"><h3>Pandas & Cleaning</h3>
+          <label class="item"><input type="checkbox"><span>read_csv(), head(), info(), describe(), shape, dtypes</span></label>
+          <label class="item"><input type="checkbox"><span>loc, iloc, filtering, sorting & groupby</span></label>
+          <label class="item"><input type="checkbox"><span>Merge / join datasets</span></label>
+          <label class="item"><input type="checkbox"><span>Handle missing values</span></label>
+          <label class="item"><input type="checkbox"><span>Remove duplicates & invalid data</span></label>
+          <label class="item"><input type="checkbox"><span>Detect and handle outliers</span></label>
+        </div>
+        <div class="section"><h3>EDA & Features</h3>
+          <label class="item"><input type="checkbox"><span>Histogram, box plot, scatter plot & bar chart</span></label>
+          <label class="item"><input type="checkbox"><span>Correlation matrix & heatmap</span></label>
+          <label class="item"><input type="checkbox"><span>Numerical vs categorical features</span></label>
+          <label class="item"><input type="checkbox"><span>One-hot encoding & label encoding</span></label>
+          <label class="item"><input type="checkbox"><span>Feature scaling, normalization & standardization</span></label>
+          <label class="item"><input type="checkbox"><span>Feature engineering basics</span></label>
+        </div>
+        <div class="mini-project"><b>Rule:</b> Garbage In → Garbage Out. Spend serious time understanding the dataset before modeling.</div>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head" onclick="toggleDay(this.parentElement)">
+        <div class="day-title"><div class="day-number">3</div><div><h2>Supervised Learning</h2><div class="goal">Learn the core regression and classification algorithms</div></div></div><div class="chevron">▼</div>
+      </div>
+      <div class="content">
+        <div class="section"><h3>Regression</h3>
+          <label class="item"><input type="checkbox"><span>Linear Regression</span></label>
+          <label class="item"><input type="checkbox"><span>Multiple Linear Regression</span></label>
+          <label class="item"><input type="checkbox"><span>Polynomial Regression</span></label>
+          <label class="item"><input type="checkbox"><span>Ridge & Lasso Regression</span></label>
+        </div>
+        <div class="section"><h3>Classification</h3>
+          <label class="item"><input type="checkbox"><span>Logistic Regression</span></label>
+          <label class="item"><input type="checkbox"><span>K-Nearest Neighbors (KNN)</span></label>
+          <label class="item"><input type="checkbox"><span>Decision Tree</span></label>
+          <label class="item"><input type="checkbox"><span>Random Forest</span></label>
+          <label class="item"><input type="checkbox"><span>Naive Bayes</span></label>
+          <label class="item"><input type="checkbox"><span>Support Vector Machine (SVM)</span></label>
+        </div>
+        <div class="mini-project"><b>Practice:</b> Build a Spam Email Classifier or Student Pass/Fail Predictor.</div>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head" onclick="toggleDay(this.parentElement)">
+        <div class="day-title"><div class="day-number">4</div><div><h2>Evaluation + Optimization</h2><div class="goal">Know whether your model is actually good</div></div></div><div class="chevron">▼</div>
+      </div>
+      <div class="content">
+        <div class="section"><h3>Regression Metrics</h3>
+          <label class="item"><input type="checkbox"><span>MAE</span></label>
+          <label class="item"><input type="checkbox"><span>MSE</span></label>
+          <label class="item"><input type="checkbox"><span>RMSE</span></label>
+          <label class="item"><input type="checkbox"><span>R² Score</span></label>
+        </div>
+        <div class="section"><h3>Classification Metrics</h3>
+          <label class="item"><input type="checkbox"><span>Accuracy</span></label>
+          <label class="item"><input type="checkbox"><span>Precision vs Recall</span></label>
+          <label class="item"><input type="checkbox"><span>F1 Score</span></label>
+          <label class="item"><input type="checkbox"><span>Confusion Matrix</span></label>
+          <label class="item"><input type="checkbox"><span>ROC Curve & AUC</span></label>
+        </div>
+        <div class="section"><h3>Validation</h3>
+          <label class="item"><input type="checkbox"><span>Train / Validation / Test sets</span></label>
+          <label class="item"><input type="checkbox"><span>Train-test split</span></label>
+          <label class="item"><input type="checkbox"><span>K-fold cross-validation</span></label>
+          <label class="item"><input type="checkbox"><span>Understand data leakage</span></label>
+        </div>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head" onclick="toggleDay(this.parentElement)">
+        <div class="day-title"><div class="day-number">5</div><div><h2>Unsupervised Learning</h2><div class="goal">Find hidden patterns without labeled outputs</div></div></div><div class="chevron">▼</div>
+      </div>
+      <div class="content">
+        <div class="section"><h3>Clustering</h3>
+          <label class="item"><input type="checkbox"><span>K-Means</span></label>
+          <label class="item"><input type="checkbox"><span>Hierarchical Clustering</span></label>
+          <label class="item"><input type="checkbox"><span>DBSCAN</span></label>
+          <label class="item"><input type="checkbox"><span>Understand cluster selection / interpretation</span></label>
+        </div>
+        <div class="section"><h3>Dimensionality Reduction</h3>
+          <label class="item"><input type="checkbox"><span>PCA</span></label>
+          <label class="item"><input type="checkbox"><span>Feature reduction</span></label>
+          <label class="item"><input type="checkbox"><span>Curse of dimensionality</span></label>
+        </div>
+        <div class="mini-project"><b>Mini Project:</b> Customer Segmentation using age, income, spending score and purchase frequency.</div>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head" onclick="toggleDay(this.parentElement)">
+        <div class="day-title"><div class="day-number">6</div><div><h2>Advanced ML</h2><div class="goal">Move from basic modeling toward production-grade thinking</div></div></div><div class="chevron">▼</div>
+      </div>
+      <div class="content">
+        <div class="section"><h3>Ensemble Learning</h3>
+          <label class="item"><input type="checkbox"><span>Bagging</span></label>
+          <label class="item"><input type="checkbox"><span>Boosting</span></label>
+          <label class="item"><input type="checkbox"><span>Random Forest</span></label>
+          <label class="item"><input type="checkbox"><span>AdaBoost</span></label>
+          <label class="item"><input type="checkbox"><span>Gradient Boosting</span></label>
+          <label class="item"><input type="checkbox"><span>XGBoost</span></label>
+          <label class="item"><input type="checkbox"><span>LightGBM / CatBoost — understand when they are useful</span></label>
+        </div>
+        <div class="section"><h3>Optimization & Robustness</h3>
+          <label class="item"><input type="checkbox"><span>Hyperparameters vs parameters</span></label>
+          <label class="item"><input type="checkbox"><span>Grid Search</span></label>
+          <label class="item"><input type="checkbox"><span>Random Search</span></label>
+          <label class="item"><input type="checkbox"><span>Regularization: L1 & L2</span></label>
+          <label class="item"><input type="checkbox"><span>Feature selection & feature importance</span></label>
+          <label class="item"><input type="checkbox"><span>Class imbalance</span></label>
+          <label class="item"><input type="checkbox"><span>SMOTE — understand the use case</span></label>
+          <label class="item"><input type="checkbox"><span>ML Pipelines</span></label>
+          <label class="item"><input type="checkbox"><span>Early stopping — understand the concept</span></label>
+        </div>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head" onclick="toggleDay(this.parentElement)">
+        <div class="day-title"><div class="day-number">7</div><div><h2>End-to-End ML Project</h2><div class="goal">Turn the week's learning into a portfolio-ready workflow</div></div></div><div class="chevron">▼</div>
+      </div>
+      <div class="content">
+        <div class="section"><h3>AI ScamShield Project</h3>
+          <label class="item"><input type="checkbox"><span>Define the problem and target label</span></label>
+          <label class="item"><input type="checkbox"><span>Find / prepare a suitable dataset</span></label>
+          <label class="item"><input type="checkbox"><span>Clean and explore the data</span></label>
+          <label class="item"><input type="checkbox"><span>Engineer useful features</span></label>
+          <label class="item"><input type="checkbox"><span>Split data correctly</span></label>
+          <label class="item"><input type="checkbox"><span>Train multiple baseline models</span></label>
+          <label class="item"><input type="checkbox"><span>Compare precision, recall and F1</span></label>
+          <label class="item"><input type="checkbox"><span>Tune the best model</span></label>
+          <label class="item"><input type="checkbox"><span>Save the trained model with joblib / pickle</span></label>
+          <label class="item"><input type="checkbox"><span>Build a simple Streamlit / API inference interface</span></label>
+          <label class="item"><input type="checkbox"><span>Create a clean GitHub README with architecture and results</span></label>
+        </div>
+        <div class="mini-project"><b>Final architecture:</b> Input → Preprocessing → Feature Extraction → ML Model → Risk Score → Explanation → User Interface.</div>
+        <div class="tip"><b>Brutal truth:</b> Don't optimize for the number of algorithms you can name. Optimize for being able to take an unfamiliar dataset and build, evaluate and explain a complete ML solution.</div>
+      </div>
+    </article>
+
+  </main>
+  <div class="footer">Your checklist is stored in this browser using localStorage. Refreshing the page will not erase your progress.</div>
+</div>
+
+<script>
+const boxes = [...document.querySelectorAll('input[type="checkbox"]')];
+
+function key(i){ return 'ml7day_item_' + i; }
+
+boxes.forEach((box,i)=>{
+  box.checked = localStorage.getItem(key(i)) === '1';
+  box.addEventListener('change',()=>{
+    localStorage.setItem(key(i), box.checked ? '1':'0');
+    updateProgress();
+  });
+});
+
+function updateProgress(){
+  const done = boxes.filter(b=>b.checked).length;
+  const total = boxes.length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('done').textContent = `${done} / ${total}`;
+  document.getElementById('percent').textContent = pct + '%';
+  document.getElementById('progress').style.width = pct + '%';
+
+  const days = [...document.querySelectorAll('.day')];
+  let current = 'Completed 🎉';
+  for(let i=0;i<days.length;i++){
+    const d = [...days[i].querySelectorAll('input')];
+    if(d.some(x=>!x.checked)){ current = 'Day ' + (i+1); break; }
+  }
+  document.getElementById('focus').textContent = current;
+}
+
+function toggleDay(day){ day.classList.toggle('open'); }
+function openAll(){ document.querySelectorAll('.day').forEach(d=>d.classList.add('open')); }
+function closeAll(){ document.querySelectorAll('.day').forEach(d=>d.classList.remove('open')); }
+function resetAll(){
+  if(confirm('Reset all ML checklist progress?')){
+    boxes.forEach((b,i)=>{b.checked=false;localStorage.removeItem(key(i));});
+    updateProgress();
+  }
+}
+updateProgress();
+</script>
+</body>
+</html>

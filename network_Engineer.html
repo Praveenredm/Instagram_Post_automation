@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network Engineer Roadmap</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:#f5f7fb;color:#172033;line-height:1.6}
+.container{width:min(1180px,92%);margin:auto}
+header{background:linear-gradient(135deg,#172554,#2563eb);color:#fff;padding:55px 0 45px}
+header h1{font-size:clamp(2rem,5vw,3.5rem);margin-bottom:10px}
+header p{font-size:1.08rem;max-width:760px;color:#dbeafe}
+.progress-wrap{margin-top:28px;background:rgba(255,255,255,.18);border-radius:14px;padding:14px}
+.progress-info{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:8px}
+.progress{height:10px;background:rgba(255,255,255,.25);border-radius:20px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:#fff;border-radius:20px;transition:.3s}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+button{border:0;border-radius:10px;padding:11px 16px;background:#2563eb;color:white;cursor:pointer;font-weight:600}
+button.secondary{background:#e8eefc;color:#1e3a8a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px;padding-bottom:45px}
+.card{background:white;border:1px solid #e5e9f2;border-radius:16px;padding:22px;box-shadow:0 6px 18px rgba(30,41,59,.05)}
+.card .phase{font-size:.78rem;color:#2563eb;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.card h2{font-size:1.25rem;margin:5px 0 4px}
+.card .time{color:#64748b;font-size:.9rem;margin-bottom:15px}
+ul{list-style:none}
+li{padding:8px 0;border-top:1px solid #eef1f6}
+li:first-child{border-top:0}
+label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+input{margin-top:5px;width:17px;height:17px;accent-color:#2563eb}
+.done{background:#f0fdf4;border-color:#bbf7d0}
+.done h2{text-decoration:line-through;color:#166534}
+.milestone{margin:0 0 45px;background:#111827;color:#fff;border-radius:18px;padding:26px}
+.milestone h2{margin-bottom:8px}
+.milestone p{color:#cbd5e1}
+footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:28px}
+.small{font-size:.9rem;color:#64748b;margin-top:8px}
+@media(max-width:600px){header{padding:38px 0}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<h1>🌐 Network Engineer Roadmap</h1>
+<p>A simple beginner-to-job-ready path. Learn the concept, practice it in labs, troubleshoot real problems, then build projects.</p>
+<div class="progress-wrap">
+<div class="progress-info"><span>Overall Progress</span><strong id="percent">0%</strong></div>
+<div class="progress"><div class="progress-bar" id="bar"></div></div>
+</div>
+</div>
+</header>
+
+<main class="container">
+<div class="controls">
+<button onclick="checkAll()">Mark All Complete</button>
+<button class="secondary" onclick="resetAll()">Reset Progress</button>
+</div>
+
+<section class="grid">
+
+<div class="card">
+<div class="phase">Phase 1</div><h2>Networking Fundamentals</h2><div class="time">⏱ 2–3 weeks</div>
+<ul>
+<li><label><input type="checkbox">What is a computer network?</label></li>
+<li><label><input type="checkbox">LAN, WAN, MAN, PAN</label></li>
+<li><label><input type="checkbox">Network topologies</label></li>
+<li><label><input type="checkbox">OSI model — 7 layers</label></li>
+<li><label><input type="checkbox">TCP/IP model</label></li>
+<li><label><input type="checkbox">MAC vs IP address</label></li>
+<li><label><input type="checkbox">TCP vs UDP</label></li>
+<li><label><input type="checkbox">Ports and protocols</label></li>
+<li><label><input type="checkbox">HTTP, HTTPS, DNS, DHCP, SSH, ICMP</label></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="phase">Phase 2</div><h2>IP Addressing & Subnetting</h2><div class="time">⏱ 1–2 weeks</div>
+<ul>
+<li><label><input type="checkbox">Binary numbers</label></li>
+<li><label><input type="checkbox">IPv4 addressing</label></li>
+<li><label><input type="checkbox">Private vs public IP</label></li>
+<li><label><input type="checkbox">Subnet masks</label></li>
+<li><label><input type="checkbox">CIDR notation</label></li>
+<li><label><input type="checkbox">Network & broadcast address</label></li>
+<li><label><input type="checkbox">Usable host range</label></li>
+<li><label><input type="checkbox">Subnetting practice</label></li>
+<li><label><input type="checkbox">VLSM basics</label></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="phase">Phase 3</div><h2>Switching</h2><div class="time">⏱ 2 weeks</div>
+<ul>
+<li><label><input type="checkbox">How switches work</label></li>
+<li><label><input type="checkbox">MAC address table</label></li>
+<li><label><input type="checkbox">Collision & broadcast domains</label></li>
+<li><label><input type="checkbox">VLANs</label></li>
+<li><label><input type="checkbox">Access & trunk ports</label></li>
+<li><label><input type="checkbox">802.1Q</label></li>
+<li><label><input type="checkbox">Inter-VLAN routing</label></li>
+<li><label><input type="checkbox">STP / RSTP</label></li>
+<li><label><input type="checkbox">Port security</label></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="phase">Phase 4</div><h2>Routing</h2><div class="time">⏱ 3–4 weeks</div>
+<ul>
+<li><label><input type="checkbox">Routing tables</label></li>
+<li><label><input type="checkbox">Next-hop concept</label></li>
+<li><label><input type="checkbox">Static routing</label></li>
+<li><label><input type="checkbox">Default routes</label></li>
+<li><label><input type="checkbox">Administrative distance</label></li>
+<li><label><input type="checkbox">OSPF fundamentals</label></li>
+<li><label><input type="checkbox">OSPF neighbors & areas</label></li>
+<li><label><input type="checkbox">BGP concepts</label></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="phase">Phase 5</div><h2>Network Services</h2><div class="time">⏱ 1–2 weeks</div>
+<ul>
+<li><label><input type="checkbox">DHCP</label></li>
+<li><label><input type="checkbox">DNS</label></li>
+<li><label><input type="checkbox">NAT & PAT</label></li>
+<li><label><input type="checkbox">DHCP relay</label></li>
+<li><label><input type="checkbox">NTP</label></li>
+<li><label><input type="checkbox">SNMP</label></li>
+<li><label><input type="checkbox">Syslog</label></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="phase">Phase 6</div><h2>Network Security</h2><div class="time">⏱ 2–3 weeks</div>
+<ul>
+<li><label><input type="checkbox">Firewalls</label></li>
+<li><label><input type="checkbox">ACLs</label></li>
+<li><label><input type="checkbox">VPN fundamentals</label></li>
+<li><label><input type="checkbox">IPsec basics</label></li>
+<li><label><input type="checkbox">AAA / RADIUS / TACACS+</label></li>
+<li><label><input type="checkbox">Network segmentation</label></li>
+<li><label><input type="checkbox">ARP spoofing & DNS spoofing</label></li>
+<li><label><input type="checkbox">IDS / IPS concepts</label></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="phase">Phase 7</div><h2>Linux for Networking</h2><div class="time">⏱ 1–2 weeks</div>
+<ul>
+<li><label><input type="checkbox">Linux file & process basics</label></li>
+<li><label><input type="checkbox">ip addr / ip route</label></li>
+<li><label><input type="checkbox">ping & traceroute</label></li>
+<li><label><input type="checkbox">ss / netstat</label></li>
+<li><label><input type="checkbox">nslookup / dig</label></li>
+<li><label><input type="checkbox">curl</label></li>
+<li><label><input type="checkbox">tcpdump</label></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="phase">Phase 8</div><h2>Troubleshooting & Wireshark</h2><div class="time">⏱ 2 weeks</div>
+<ul>
+<li><label><input type="checkbox">Physical → Link → IP → DNS methodology</label></li>
+<li><label><input type="checkbox">Ping troubleshooting</label></li>
+<li><label><input type="checkbox">Traceroute analysis</label></li>
+<li><label><input type="checkbox">DNS troubleshooting</label></li>
+<li><label><input type="checkbox">Capture traffic in Wireshark</label></li>
+<li><label><input type="checkbox">Analyze ARP packets</label></li>
+<li><label><input type="checkbox">Analyze DNS packets</label></li>
+<li><label><input type="checkbox">Analyze TCP handshake</label></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="phase">Phase 9</div><h2>Cisco / CCNA Level</h2><div class="time">⏱ Ongoing</div>
+<ul>
+<li><label><input type="checkbox">Cisco IOS basics</label></li>
+<li><label><input type="checkbox">show commands</label></li>
+<li><label><input type="checkbox">Configure VLANs & trunks</label></li>
+<li><label><input type="checkbox">Configure routing</label></li>
+<li><label><input type="checkbox">Configure OSPF</label></li>
+<li><label><input type="checkbox">Configure ACLs</label></li>
+<li><label><input type="checkbox">Practice CCNA-style questions</label></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="phase">Phase 10</div><h2>Network Automation</h2><div class="time">⏱ 3–4 weeks</div>
+<ul>
+<li><label><input type="checkbox">Python basics</label></li>
+<li><label><input type="checkbox">JSON & YAML</label></li>
+<li><label><input type="checkbox">REST APIs</label></li>
+<li><label><input type="checkbox">Netmiko</label></li>
+<li><label><input type="checkbox">Paramiko</label></li>
+<li><label><input type="checkbox">Ansible</label></li>
+<li><label><input type="checkbox">Automate configuration backups</label></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="phase">Phase 11</div><h2>Cloud Networking</h2><div class="time">⏱ 3–4 weeks</div>
+<ul>
+<li><label><input type="checkbox">AWS VPC concepts</label></li>
+<li><label><input type="checkbox">Subnets & route tables</label></li>
+<li><label><input type="checkbox">Internet / NAT Gateway</label></li>
+<li><label><input type="checkbox">Security Groups & NACLs</label></li>
+<li><label><input type="checkbox">Load balancers</label></li>
+<li><label><input type="checkbox">VPN & VPC peering</label></li>
+<li><label><input type="checkbox">Azure VNet basics</label></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="phase">Phase 12</div><h2>Monitoring & Operations</h2><div class="time">⏱ 1–2 weeks</div>
+<ul>
+<li><label><input type="checkbox">SNMP monitoring</label></li>
+<li><label><input type="checkbox">Syslog</label></li>
+<li><label><input type="checkbox">NetFlow concepts</label></li>
+<li><label><input type="checkbox">Latency & packet loss</label></li>
+<li><label><input type="checkbox">Alerts & dashboards</label></li>
+<li><label><input type="checkbox">Learn one monitoring tool</label></li>
+</ul>
+</div>
+
+</section>
+
+<section class="milestone">
+<h2>🧪 Build These 4 Projects</h2>
+<p><b>1.</b> Enterprise network with VLANs, DHCP, OSPF, ACL and NAT.</p>
+<p><b>2.</b> Network monitoring dashboard using SNMP.</p>
+<p><b>3.</b> Python/Ansible network automation tool.</p>
+<p><b>4.</b> Wireshark troubleshooting case studies.</p>
+</section>
+
+<section class="milestone">
+<h2>🎯 Job-Ready Target</h2>
+<p>NOC Engineer → Network Support Engineer → Network Engineer → Senior Network Engineer</p>
+<p class="small" style="color:#94a3b8">Priority: Fundamentals → Subnetting → Switching → Routing → Troubleshooting → Security → Cisco → Automation → Cloud.</p>
+</section>
+</main>
+
+<footer>
+<p>Network Engineer Roadmap • Learn → Lab → Troubleshoot → Build → Apply</p>
+</footer>
+
+<script>
+const boxes=[...document.querySelectorAll('input[type="checkbox"]')];
+
+function save(){
+  boxes.forEach((b,i)=>localStorage.setItem('netroad_'+i,b.checked));
+  update();
+}
+function load(){
+  boxes.forEach((b,i)=>b.checked=localStorage.getItem('netroad_'+i)==='true');
+  update();
+}
+function update(){
+  const done=boxes.filter(b=>b.checked).length;
+  const pct=Math.round(done/boxes.length*100);
+  document.getElementById('percent').textContent=pct+'%';
+  document.getElementById('bar').style.width=pct+'%';
+  boxes.forEach(b=>b.closest('.card').classList.toggle('done',
+    [...b.closest('.card').querySelectorAll('input')].every(x=>x.checked)
+  ));
+}
+boxes.forEach(b=>b.addEventListener('change',save));
+function checkAll(){boxes.forEach(b=>b.checked=true);save()}
+function resetAll(){
+  boxes.forEach(b=>b.checked=false);
+  boxes.forEach((b,i)=>localStorage.removeItem('netroad_'+i));
+  update();
+}
+load();
+</script>
+</body>
+</html>

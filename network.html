@@ -1,0 +1,751 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Infrastructure Career Roadmap</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+/* HEADER */
+header {
+    background: #111827;
+    color: white;
+    padding: 28px 7%;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #9ca3af;
+    font-size: 15px;
+}
+
+/* LAYOUT */
+.container {
+    width: 86%;
+    margin: 35px auto;
+}
+
+.section-title {
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    font-size: 24px;
+}
+
+.section-title p {
+    color: #6b7280;
+    margin-top: 6px;
+}
+
+/* CAREER GRID */
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.career-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 22px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.career-card:hover {
+    transform: translateY(-5px);
+    border-color: #2563eb;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.career-number {
+    color: #2563eb;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.career-card h3 {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.career-card p {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ROADMAP */
+#roadmap {
+    display: none;
+    margin-top: 45px;
+}
+
+.back-btn {
+    border: none;
+    background: #e5e7eb;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.back-btn:hover {
+    background: #d1d5db;
+}
+
+.roadmap-header {
+    background: #111827;
+    color: white;
+    padding: 30px;
+    border-radius: 12px 12px 0 0;
+}
+
+.roadmap-header h2 {
+    font-size: 28px;
+}
+
+.roadmap-header p {
+    color: #cbd5e1;
+    margin-top: 8px;
+}
+
+/* ROADMAP STEPS */
+.timeline {
+    background: white;
+    padding: 30px;
+    border-radius: 0 0 12px 12px;
+}
+
+.step {
+    position: relative;
+    padding: 0 0 35px 50px;
+    border-left: 2px solid #dbeafe;
+}
+
+.step:last-child {
+    border-left: none;
+}
+
+.step-number {
+    position: absolute;
+    left: -18px;
+    top: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.step h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: #6b7280;
+    margin-bottom: 12px;
+}
+
+/* SKILLS */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+/* EXTRA INFO */
+.info-grid {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.info-box {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.info-box h3 {
+    margin-bottom: 12px;
+}
+
+.info-box ul {
+    padding-left: 20px;
+    color: #6b7280;
+    line-height: 1.8;
+}
+
+/* PROGRESS */
+.progress-section {
+    margin-top: 40px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: #2563eb;
+    transition: width 0.5s;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 60px;
+    padding: 30px;
+    text-align: center;
+    background: #111827;
+    color: #9ca3af;
+}
+
+/* MOBILE */
+@media(max-width: 600px) {
+    .container {
+        width: 92%;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .roadmap-header h2 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>IT Infrastructure Career Roadmap</h1>
+    <p>
+        Build one strong technical foundation and branch into multiple IT careers.
+    </p>
+</header>
+
+<div class="container">
+
+    <div id="careerSection">
+
+        <div class="section-title">
+            <h2>Choose Your Career Path</h2>
+            <p>Click a career to view the required skills and learning roadmap.</p>
+        </div>
+
+        <div class="career-grid">
+
+            <div class="career-card" onclick="showRoadmap('cybersecurity')">
+                <span class="career-number">01</span>
+                <h3>Cybersecurity</h3>
+                <p>Security operations, network security, SOC and threat detection.</p>
+            </div>
+
+            <div class="career-card" onclick="showRoadmap('networking')">
+                <span class="career-number">02</span>
+                <h3>Networking</h3>
+                <p>LAN, WAN, routing, switching, Wi-Fi and network administration.</p>
+            </div>
+
+            <div class="career-card" onclick="showRoadmap('system')">
+                <span class="career-number">03</span>
+                <h3>System Engineer</h3>
+                <p>Servers, operating systems, virtualization and infrastructure.</p>
+            </div>
+
+            <div class="career-card" onclick="showRoadmap('helpdesk')">
+                <span class="career-number">04</span>
+                <h3>Desktop / Help Desk</h3>
+                <p>End-user support, Windows, hardware, software and troubleshooting.</p>
+            </div>
+
+            <div class="career-card" onclick="showRoadmap('installation')">
+                <span class="career-number">05</span>
+                <h3>Installation & Repair</h3>
+                <p>Device installation, electronics, troubleshooting and field service.</p>
+            </div>
+
+            <div class="career-card" onclick="showRoadmap('datacenter')">
+                <span class="career-number">06</span>
+                <h3>Data Center</h3>
+                <p>Servers, racks, cabling, storage, power and infrastructure operations.</p>
+            </div>
+
+            <div class="career-card" onclick="showRoadmap('computer')">
+                <span class="career-number">07</span>
+                <h3>Computer Repair</h3>
+                <p>PC and laptop hardware diagnosis, replacement and maintenance.</p>
+            </div>
+
+            <div class="career-card" onclick="showRoadmap('networkinstall')">
+                <span class="career-number">08</span>
+                <h3>Network Installation</h3>
+                <p>Structured cabling, fiber, routers, switches and network deployment.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div id="roadmap">
+
+        <button class="back-btn" onclick="goBack()">← Back to Careers</button>
+
+        <div class="roadmap-header">
+            <h2 id="roadmapTitle"></h2>
+            <p id="roadmapDescription"></p>
+        </div>
+
+        <div class="timeline" id="timeline"></div>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <h3>🛠 Tools to Learn</h3>
+                <ul id="tools"></ul>
+            </div>
+
+            <div class="info-box">
+                <h3>🎓 Certifications</h3>
+                <ul id="certifications"></ul>
+            </div>
+
+            <div class="info-box">
+                <h3>💼 Target Jobs</h3>
+                <ul id="jobs"></ul>
+            </div>
+
+        </div>
+
+        <div class="progress-section">
+            <h3>Career Readiness</h3>
+            <p>Complete the roadmap stages to build job-ready skills.</p>
+
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    IT Infrastructure Career Roadmap © 2026
+</footer>
+
+
+<script>
+
+const roadmaps = {
+
+cybersecurity: {
+    title: "Cybersecurity",
+    description: "Build the foundation required for SOC, security operations and cybersecurity roles.",
+
+    stages: [
+        ["IT Fundamentals",
+        "Understand computers, operating systems and basic troubleshooting.",
+        ["Computer Hardware", "Windows", "Linux", "Command Line"]],
+
+        ["Networking Fundamentals",
+        "Learn how devices communicate and how networks are structured.",
+        ["TCP/IP", "OSI Model", "DNS", "DHCP", "Routing", "Switching"]],
+
+        ["Linux & Windows Security",
+        "Understand users, permissions, processes and system security.",
+        ["Linux Administration", "Windows Server", "Active Directory", "Permissions"]],
+
+        ["Cybersecurity Fundamentals",
+        "Learn common attacks, vulnerabilities and defensive techniques.",
+        ["CIA Triad", "Threats", "Vulnerabilities", "Firewalls", "Encryption"]],
+
+        ["SOC & Security Tools",
+        "Learn how security teams detect and investigate incidents.",
+        ["SIEM", "Wireshark", "Nmap", "EDR", "Log Analysis"]],
+
+        ["Projects",
+        "Build practical projects and a security lab.",
+        ["SOC Lab", "Network Monitoring", "Log Analysis", "Incident Response"]]
+    ],
+
+    tools: ["Wireshark", "Nmap", "Linux", "Kali Linux", "SIEM", "VirtualBox"],
+    certifications: ["CompTIA A+", "Network+", "Security+", "CCNA"],
+    jobs: ["SOC Analyst", "Cybersecurity Analyst", "Security Engineer", "Security Technician"]
+},
+
+networking: {
+    title: "Networking",
+    description: "Become job-ready for network administration and network engineering roles.",
+
+    stages: [
+        ["Computer Fundamentals",
+        "Understand hardware, operating systems and networking devices.",
+        ["PC Hardware", "Windows", "Linux"]],
+
+        ["Networking Basics",
+        "Learn how networks work from the ground up.",
+        ["OSI Model", "TCP/IP", "IPv4", "IPv6", "MAC", "ARP"]],
+
+        ["Switching",
+        "Learn how LAN networks are designed and managed.",
+        ["VLAN", "Trunking", "STP", "Ethernet"]],
+
+        ["Routing",
+        "Learn how networks communicate with other networks.",
+        ["Static Routing", "OSPF", "Default Gateway", "NAT"]],
+
+        ["Network Services",
+        "Understand services used in enterprise networks.",
+        ["DNS", "DHCP", "VPN", "NTP"]],
+
+        ["Practical Networking",
+        "Build networks using physical and virtual equipment.",
+        ["Cisco Packet Tracer", "GNS3", "Router Configuration", "Switch Configuration"]]
+    ],
+
+    tools: ["Cisco Packet Tracer", "GNS3", "Wireshark", "PuTTY", "Cable Tester"],
+    certifications: ["CompTIA Network+", "CCNA", "CCNP"],
+    jobs: ["Network Technician", "Network Administrator", "Network Engineer", "NOC Engineer"]
+},
+
+system: {
+    title: "System Engineer",
+    description: "Learn enterprise server, operating system and infrastructure administration.",
+
+    stages: [
+        ["IT Fundamentals",
+        "Build strong computer and operating system fundamentals.",
+        ["Hardware", "Windows", "Linux", "Troubleshooting"]],
+
+        ["Linux Administration",
+        "Learn to manage Linux servers.",
+        ["Users", "Permissions", "SSH", "Processes", "Services"]],
+
+        ["Windows Server",
+        "Learn enterprise Windows infrastructure.",
+        ["Active Directory", "Group Policy", "DNS", "DHCP"]],
+
+        ["Virtualization",
+        "Learn how modern infrastructure uses virtual machines.",
+        ["VMware", "Hyper-V", "VirtualBox", "Snapshots"]],
+
+        ["Cloud Fundamentals",
+        "Understand modern cloud infrastructure.",
+        ["AWS", "Azure", "IAM", "Virtual Machines", "Storage"]],
+
+        ["Automation",
+        "Automate repetitive administration tasks.",
+        ["PowerShell", "Bash", "Python", "Ansible"]]
+    ],
+
+    tools: ["Linux", "Windows Server", "VMware", "PowerShell", "Bash", "Ansible"],
+    certifications: ["CompTIA A+", "Linux+", "RHCSA", "AZ-900", "AWS Cloud Practitioner"],
+    jobs: ["System Administrator", "System Engineer", "Infrastructure Engineer", "Server Engineer"]
+},
+
+helpdesk: {
+    title: "Desktop / Help Desk Engineer",
+    description: "Build practical IT support skills for enterprise desktop support.",
+
+    stages: [
+        ["Computer Hardware",
+        "Learn PC components and hardware troubleshooting.",
+        ["CPU", "RAM", "SSD", "Motherboard", "PSU"]],
+
+        ["Operating Systems",
+        "Install and troubleshoot operating systems.",
+        ["Windows", "Linux", "Drivers", "BIOS"]],
+
+        ["Networking",
+        "Learn basic network troubleshooting.",
+        ["IP Address", "DNS", "DHCP", "Wi-Fi", "Ethernet"]],
+
+        ["User Support",
+        "Learn how to diagnose and resolve user problems.",
+        ["Printer Issues", "Software Issues", "Account Issues", "Remote Support"]],
+
+        ["Enterprise IT",
+        "Understand corporate IT environments.",
+        ["Active Directory", "Group Policy", "Microsoft 365", "Ticketing"]],
+
+        ["Troubleshooting",
+        "Develop structured problem-solving skills.",
+        ["Root Cause Analysis", "Documentation", "Ticket Management"]]
+    ],
+
+    tools: ["Windows", "Active Directory", "Microsoft 365", "TeamViewer", "Ticketing Systems"],
+    certifications: ["CompTIA A+", "Network+", "Microsoft Fundamentals"],
+    jobs: ["Help Desk Engineer", "Desktop Support Engineer", "IT Support Technician", "Technical Support Engineer"]
+},
+
+installation: {
+    title: "Installation & Repair",
+    description: "Develop hands-on skills for installation, maintenance and field service.",
+
+    stages: [
+        ["Electrical Fundamentals",
+        "Understand basic electrical concepts and safety.",
+        ["Voltage", "Current", "Resistance", "Power", "Grounding"]],
+
+        ["Electronics",
+        "Understand basic electronic components and circuits.",
+        ["Resistors", "Capacitors", "Diodes", "ICs", "PCBs"]],
+
+        ["Testing Equipment",
+        "Learn to diagnose electrical and electronic problems.",
+        ["Multimeter", "Continuity Testing", "Voltage Testing", "Soldering"]],
+
+        ["Computer Hardware",
+        "Install, replace and troubleshoot computer components.",
+        ["RAM", "SSD", "PSU", "Motherboard", "Laptop Components"]],
+
+        ["Network Equipment",
+        "Install and configure basic network equipment.",
+        ["Router", "Switch", "Access Point", "RJ45", "Cable Testing"]],
+
+        ["Field Installation",
+        "Perform real-world equipment installation and maintenance.",
+        ["CCTV", "Biometric", "Printers", "UPS", "Projectors"]]
+    ],
+
+    tools: ["Multimeter", "Soldering Iron", "RJ45 Crimper", "LAN Tester", "Screwdriver Kit"],
+    certifications: ["CompTIA A+", "CCNA", "Electronics Technician Courses"],
+    jobs: ["Installation Technician", "Field Service Technician", "Service Engineer", "Maintenance Technician"]
+},
+
+datacenter: {
+    title: "Data Center",
+    description: "Learn physical infrastructure, servers, networking and data center operations.",
+
+    stages: [
+        ["IT Fundamentals",
+        "Understand computers, servers and operating systems.",
+        ["Hardware", "Linux", "Windows", "Networking"]],
+
+        ["Server Hardware",
+        "Learn enterprise server components.",
+        ["Rack Servers", "RAID", "ECC RAM", "Hot Swap", "Storage"]],
+
+        ["Rack & Cabling",
+        "Learn physical data center infrastructure.",
+        ["Rack Installation", "Cable Management", "Ethernet", "Fiber"]],
+
+        ["Networking",
+        "Understand switches, routers and network connectivity.",
+        ["VLAN", "Switching", "Routing", "Fiber"]],
+
+        ["Power & Cooling",
+        "Understand the physical infrastructure supporting servers.",
+        ["UPS", "PDU", "Power Distribution", "Cooling"]],
+
+        ["Monitoring & Operations",
+        "Learn how data centers maintain availability.",
+        ["Monitoring", "Backup", "Incident Management", "Documentation"]]
+    ],
+
+    tools: ["Server Hardware", "Rack Tools", "Cable Tester", "Linux", "Monitoring Tools"],
+    certifications: ["CompTIA A+", "Network+", "Server+", "CCNA"],
+    jobs: ["Data Center Technician", "Data Center Engineer", "Server Technician", "Infrastructure Technician"]
+},
+
+computer: {
+    title: "Computer Repair",
+    description: "Become skilled in diagnosing and repairing desktop and laptop computers.",
+
+    stages: [
+        ["Hardware Fundamentals",
+        "Understand every major PC component.",
+        ["CPU", "RAM", "Motherboard", "SSD", "PSU"]],
+
+        ["PC Assembly",
+        "Learn to build and disassemble computers.",
+        ["PC Building", "Cable Management", "Thermal Paste"]],
+
+        ["Operating Systems",
+        "Install and troubleshoot operating systems.",
+        ["Windows", "Linux", "Drivers", "BIOS"]],
+
+        ["Hardware Diagnostics",
+        "Identify faulty components systematically.",
+        ["POST", "RAM Testing", "Storage Testing", "Power Testing"]],
+
+        ["Laptop Repair",
+        "Learn common laptop repairs.",
+        ["Keyboard", "Battery", "Display", "Fan", "SSD"]],
+
+        ["Advanced Repair",
+        "Move into board-level repair if desired.",
+        ["Soldering", "PCB", "Component Testing", "Microsoldering"]]
+    ],
+
+    tools: ["Multimeter", "Screwdriver Set", "Soldering Iron", "Thermal Paste", "USB Boot Tools"],
+    certifications: ["CompTIA A+", "Hardware Repair Certifications"],
+    jobs: ["Computer Repair Technician", "Laptop Technician", "Hardware Technician", "Service Technician"]
+},
+
+networkinstall: {
+    title: "Network Installation",
+    description: "Build practical skills for structured cabling and network deployment.",
+
+    stages: [
+        ["Networking Fundamentals",
+        "Understand basic networking before working with physical infrastructure.",
+        ["IP Addressing", "TCP/IP", "LAN", "WAN"]],
+
+        ["Copper Cabling",
+        "Learn Ethernet cabling and termination.",
+        ["Cat5e", "Cat6", "RJ45", "T568A", "T568B"]],
+
+        ["Cable Testing",
+        "Learn how to test and troubleshoot network cables.",
+        ["Continuity", "Cable Tester", "Wire Mapping"]],
+
+        ["Fiber Optics",
+        "Understand fiber infrastructure.",
+        ["Single Mode", "Multi Mode", "Fiber Connectors", "OTDR"]],
+
+        ["Network Equipment",
+        "Install network hardware.",
+        ["Switches", "Routers", "Access Points", "Patch Panels"]],
+
+        ["Deployment",
+        "Plan and execute complete network installations.",
+        ["Network Design", "Rack Installation", "Cable Management", "Documentation"]]
+    ],
+
+    tools: ["RJ45 Crimper", "LAN Tester", "Punch Down Tool", "Fiber Tools", "Cable Labeler"],
+    certifications: ["CCNA", "CompTIA Network+", "Fiber Optic Certifications"],
+    jobs: ["Network Installation Technician", "Structured Cabling Technician", "Network Technician", "Field Network Engineer"]
+}
+
+};
+
+
+function showRoadmap(career) {
+
+    const data = roadmaps[career];
+
+    document.getElementById("careerSection").style.display = "none";
+    document.getElementById("roadmap").style.display = "block";
+
+    document.getElementById("roadmapTitle").innerText = data.title;
+    document.getElementById("roadmapDescription").innerText = data.description;
+
+    const timeline = document.getElementById("timeline");
+
+    timeline.innerHTML = "";
+
+    data.stages.forEach((stage, index) => {
+
+        let skillsHTML = "";
+
+        stage[2].forEach(skill => {
+            skillsHTML += `<span class="skill">${skill}</span>`;
+        });
+
+        timeline.innerHTML += `
+            <div class="step">
+                <div class="step-number">${index + 1}</div>
+
+                <h3>${stage[0]}</h3>
+
+                <p>${stage[1]}</p>
+
+                <div class="skills">
+                    ${skillsHTML}
+                </div>
+            </div>
+        `;
+    });
+
+    fillList("tools", data.tools);
+    fillList("certifications", data.certifications);
+    fillList("jobs", data.jobs);
+
+    document.getElementById("progress").style.width = "0%";
+
+    setTimeout(() => {
+        document.getElementById("progress").style.width = "100%";
+    }, 300);
+
+    window.scrollTo({
+        top: document.getElementById("roadmap").offsetTop - 20,
+        behavior: "smooth"
+    });
+}
+
+
+function fillList(id, items) {
+
+    const element = document.getElementById(id);
+
+    element.innerHTML = "";
+
+    items.forEach(item => {
+        element.innerHTML += `<li>${item}</li>`;
+    });
+}
+
+
+function goBack() {
+
+    document.getElementById("roadmap").style.display = "none";
+    document.getElementById("careerSection").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>
+```
